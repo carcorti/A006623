@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying manuscript. The DOI is a placeholder pending deposit."
+message: "Please cite the accompanying manuscript. The Zenodo DOI identifies the collection across releases."
 type: software
 title: "A006623 rectangular Zarankiewicz thresholds and biplane witnesses"
 authors:
@@ -9,10 +9,10 @@ authors:
 abstract: "Six explicit avoiding matrices, a Python verifier and Lean checks supporting the extension of OEIS A006623 through index 17."
 repository-code: "https://github.com/carcorti/A006623"
 license: MIT
-version: "1.0"
+version: "1.0.1"
 date-released: 2026-12-17
-doi: "10.5281/zenodo.xxxxxxxx"
-url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+doi: "10.5281/zenodo.25320770"
+url: "https://doi.org/10.5281/zenodo.25320770"
 keywords:
   - Zarankiewicz problem
   - OEIS A006623
@@ -25,5 +25,5 @@ preferred-citation:
     - given-names: Carlo
       family-names: Corti
   year: 2026
-  doi: "10.5281/zenodo.xxxxxxxx"
-  url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+  doi: "10.5281/zenodo.25320770"
+  url: "https://doi.org/10.5281/zenodo.25320770"

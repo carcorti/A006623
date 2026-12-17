@@ -8,9 +8,9 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-PAPER = "paper/A006623_v3.tex"
+PAPER = "paper/A006623.tex"
 A, B = "data/a006623.txt", "data/b006623.txt"
-FILES = {PAPER, A, B, "verify.py", "README.md", "CITATION.cff", "LICENSE",
+FILES = {PAPER, "paper/A006623.pdf", A, B, "verify.py", "README.md", "CITATION.cff", "LICENSE",
          ".gitignore", "formal/Tables.lean", "formal/replay.txt"}
 PREFIX = (10, 15, 20, 25, 32, 37, 43, 51)
 WEIGHTS = (58, 64, 72, 80, 90, 100)

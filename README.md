@@ -19,7 +19,7 @@ Transposition changes the forbidden shape.
 
 ## Evidence
 
-[The manuscript](paper/A006623_v3.tex) proves the upper bounds and explains
+[The manuscript](paper/A006623.pdf) ([TeX source](paper/A006623.tex)) proves the upper bounds and explains
 the constructions. At order 15 the key step is a classification of six
 possible patterns on the heavy rows. At orders 12 and 17 the proof uses a
 general bound for one more row than the number of points of a biplane.
@@ -85,21 +85,26 @@ Expect a second PASS line. [The Lean source](formal/Tables.lean) uses
 Std and kernel reduction. It checks finite data, including the core
 and trace tables. The paper describes the exact scope of each theorem.
 
-## Check the manuscript
+## Rebuild the paper
 
 Use pdfLaTeX with the packages listed in the preamble (TeX Live).
-The bibliography is inline. Run three passes in a separate directory
-to settle references without writing a PDF.
+The bibliography is inline. From the repository root, build a separate
+copy so the checksummed PDF stays intact. The binary output can vary
+with the build environment and timestamps.
 
 ```sh
 out=$(mktemp -d) || exit 1
 for pass in 1 2 3; do
-  pdflatex -draftmode -interaction=nonstopmode -halt-on-error -output-directory="$out" paper/A006623_v3.tex || exit 1
+  pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$out" paper/A006623.tex || exit 1
 done
+printf '%s\n' "$out/A006623.pdf"
 ```
 
 ## Citation and license
 
-See [CITATION.cff](CITATION.cff) and [the MIT license](LICENSE).
-The version and date are proposed release metadata. The repository
-address is intended for publication and the Zenodo DOI is a placeholder.
+[GitHub repository](https://github.com/carcorti/A006623) ·
+[Zenodo collection](https://doi.org/10.5281/zenodo.25320770)
+
+This package is v1.0.1. The Zenodo DOI covers all releases.
+For citation details see [CITATION.cff](CITATION.cff).
+The [MIT license](LICENSE) applies.
