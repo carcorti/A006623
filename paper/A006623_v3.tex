@@ -1,0 +1,664 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{blueink}{HTML}{174C91}
+\usepackage[colorlinks=true,allcolors=blueink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{Six Zarankiewicz thresholds for binary matrices with one fewer column than rows}
+\author{Carlo Corti\\Independent researcher\\\texttt{carlo.corti@outlook.com}}
+\date{December 2026}
+\hypersetup{pdfauthor={Carlo Corti},pdftitle={Six Zarankiewicz thresholds for binary matrices with one fewer column than rows}}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many ones force two rows of an $n\times(n-1)$ binary matrix
+to share three ones? For $12\le n\le17$ the thresholds are
+$59,65,73,81,91,101$. Kay tabulates the first two maxima and supplies upper bounds
+used for orders 13 through 16. A cyclic construction and a general
+bound give an independent proof at order 12.
+At order 14 a construction improves the best two-row, three-column grid cut from 71 to 72.
+At order 15 a hypothetical extra one forces six heavy rows.
+We classify their six possible incidence patterns and show that each
+admits at most eight of the nine further rows required.
+At order 17 a full diagonal augments the $4\times4$ grid biplane. More generally, for
+$v=1+\binom{k}{2}$ and $k\ge5$, an avoiding $(v+1)\times v$ matrix
+has at most $vk+k-2$ ones. Equality forces a biplane and an extra
+row of size $k-2$, and is impossible for $k\ge7$.
+Lean checks selected finite calculations.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 05C35, Secondary 05B05, 05D05.
+
+\smallskip
+\noindent\textbf{Key words and phrases.} Zarankiewicz problem, binary
+matrix, biplane, set intersections, OEIS A006623.
+
+\section{The oriented problem}
+Write $Z(m,N)$ for the maximum weight (number of ones) of an
+$m\times N$ binary matrix in which any two distinct rows meet in
+at most two columns. We identify a row with its support and call
+such a matrix avoiding. Column positions are distinct even when
+their vectors coincide. The forbidden all-one submatrix has two
+rows and three columns, with no contiguity requirement.
+
+In the notation of Sean A. Irvine's definition in OEIS A006623
+\cite{oeis}, erasing ones preserves avoidance, so
+\[
+ a(n)=Z(n,n-1)+1.
+\]
+Guy tabulates forcing thresholds \cite[Table~2, p.~142]{guy}.
+Kay uses avoiding maxima \cite[Definition~1.3]{kay}.
+The square problem A006613 and the rectangle A006617 at index $n-1$
+concern $n\times n$ and $(n-1)\times n$ matrices, respectively
+\cite{square,rect}. Transposing the latter also transposes the
+forbidden shape. For example, Kay gives $Z(13,14)=71$, whereas
+we obtain $Z(14,13)=72$.
+
+\begin{theorem}\label{main}
+The eight entries $10,15,20,25,32,37,43,51$ at indices 4 through 11
+in revision 19 of A006623 (offset 4) extend as follows.
+\[
+\begin{array}{c|rrrrrr}
+n&12&13&14&15&16&17\\ \hline
+Z(n,n-1)&58&64&72&80&90&100\\
+a(n)&59&65&73&81&91&101
+\end{array}
+\]
+\end{theorem}
+
+For comparison with Theorem~\ref{main}, we reproduce five values
+from Kay's Table~A.2, p.~37.
+Read $Z(m,N)$ as Kay's $z(m,N;2,3)$ at horizontal header $m$
+and vertical label $N$.
+\[
+\begin{array}{c|rrrrr}
+(m,N)&(12,11)&(13,12)&(13,13)&(13,14)&(13,15)\\ \hline
+Z(m,N)&58&64&67&71&75
+\end{array}
+\]
+The proof uses only the four upper bounds in the last four cells.
+For $13\le n\le16$ we use $Z(13,n-1)$, respectively, and supply
+the matching constructions for $Z(n,n-1)$ below.
+In particular, we construct a matrix of weight 64 at order 13.
+Section~\ref{last} proves the results at orders 12 and 17
+independently of Kay's table. The four target cells for $14\le n\le17$
+are blank in Table~A.2. The extension refers to the indexed OEIS
+record and makes no claim of historical priority.
+
+\section{Deletion and construction}
+Summing the weights obtained by deleting each row in turn gives
+$(m-1)Z(m,N)\le m Z(m-1,N)$, a case of Kay's density principle
+\cite[Proposition~2.1]{kay}. Each original one is counted $m-1$ times.
+Taking integer parts at each step, as in \cite{square}, gives
+\[
+\begin{aligned}
+ Z(14,13)&\le\lfloor14\cdot67/13\rfloor=72,\\
+ Z(14,14)&\le\lfloor14\cdot71/13\rfloor=76,
+ & Z(15,14)&\le\lfloor15\cdot76/14\rfloor=81,\\
+ Z(14,15)&\le\lfloor14\cdot75/13\rfloor=80,
+ & Z(15,15)&\le\lfloor15\cdot80/14\rfloor=85,\\
+ Z(16,15)&\le\lfloor16\cdot85/15\rfloor=90.
+\end{aligned}
+\]
+
+Label the cells of a $4\times4$ grid by $4x+y$, $0\le x,y<4$.
+Let $R$ be its adjacency matrix, where adjacent cells agree in exactly
+one coordinate. This is the grid biplane of \cite{grid,square}.
+Each row and each column of the matrix has six ones. Two cells in the same grid
+row or column have the two remaining cells on that line as common neighbours.
+Otherwise the two remaining corners of the rectangle are their
+common neighbours. Thus $R$ is avoiding and has weight 96.
+
+Deleting one column gives 90 and settles order 16.
+Deleting row 0 and columns 1 and 2 gives $96-18+2=80$.
+Deleting rows 0 and 1 and columns 1, 2 and 3 gives $96-30+5=71$.
+The corrections count ones deleted twice. In fact no such cut
+of two rows and three columns can reach 72, since it would require
+six ones at their intersections. For comparison, deleting rows
+$0,1$ and columns $2,3$ gives $96-24+4=76$, and deleting row 0
+and column 3 gives $96-12+1=85$. Thus the two square bounds
+above are attained, as in \cite{square}.
+
+\subsection*{A construction of weight 72}
+A matrix attaining 72 must have minimum row weight five by deletion.
+The excess over five totals two. Either one row weighs seven or
+two weigh six. For this construction we choose two rows of
+weight six meeting in two positions, leaving three columns $X,Y,Z$
+outside their union. On columns $a,b,c,d,e,f,g,h,i,j,X,Y,Z$ take
+the following supports. Each letter denotes one column.
+\[
+\begin{array}{cc}
+\mathtt{abcdij}&\mathtt{efghij}\\ \hline
+\mathtt{abefX}&\mathtt{acghX}\\
+\mathtt{adegY}&\mathtt{bcfhY}\\
+\mathtt{bdfgZ}&\mathtt{cdehZ}\\ \hline
+\mathtt{afiYZ}&\mathtt{bejYZ}\\
+\mathtt{bhiXZ}&\mathtt{cfjXZ}\\
+\mathtt{ceiXY}&\mathtt{dhjXY}
+\end{array}
+\]
+The two initial rows divide the ten internal positions into two
+private four-sets and a common pair. Each subsequent row uses two
+positions from each private set, or one from each and one common
+position. In the first case it needs one external position, in the
+second two. The display uses each external singleton and each
+external pair twice. Direct intersection gives the following check,
+where $H$ denotes the two initial rows and $L$ the other twelve.
+\[
+\begin{array}{c|rrr}
+\text{intersection size}&0&1&2\\ \hline
+HH&0&0&1\\
+HL&0&0&24\\
+LL&4&8&54
+\end{array}
+\]
+The counts exhaust $\binom{14}{2}=91$ pairs. This proves the
+order-14 assertion without any uniqueness assumption.
+
+Deleting the row \(\mathtt{acghX}\) and column \(\mathtt{g}\)
+gives an avoiding $13\times12$ matrix. The column has weight four
+and meets the deleted row, leaving $72-5-4+1=64$ ones.
+This supplies the lower bound matching Kay at order 13.
+
+\section{Why weight 81 fails on fifteen rows}
+For any $h$ selected rows, let $d_j$ be the column weights restricted
+to them. Counting pairs as in \cite{rect} gives
+\begin{equation}\label{budget}
+ \sum_j\binom{d_j}{2}\le 2\binom{h}{2}.
+\end{equation}
+At fixed sum the left side is minimized when degrees differ by at
+most one. Moving a unit from $u$ to $w$ saves $u-w-1$ if $u\ge w+2$.
+When the minimum equals the upper bound, the degrees are balanced
+and every selected pair meets twice.
+
+Suppose a $15\times14$ avoiding matrix has weight 81. Deletion and
+$Z(14,14)\le76$ force every row to weigh at least five. Call a row
+of weight five light and any heavier row heavy. The $h$ heavy rows
+have weight $5h+6$ together. Applying \eqref{budget} to them gives
+\[
+\begin{array}{c|rrrrrr}
+ h&1&2&3&4&5&6\\ \hline
+ 5h+6&11&16&21&26&31&36\\
+ \text{minimum}&0&2&7&12&20&30\\
+ h(h-1)&0&2&6&12&20&30
+\end{array}
+\]
+These exhaust the possibilities since the excess is six.
+For $h=1$ all light rows need the same three outside columns,
+so two such rows meet at least three times.
+For $h=2$ every column is covered, so a light row has at least five
+meetings with the heavy rows, counting multiplicity, against a limit
+of four. The table excludes $h=3$.
+
+For $h=4$ the heavy degrees consist of twelve twos and two ones.
+Every light row needs both singletons to keep its meetings at most
+eight. The eleven residual triples must therefore be pairwise
+disjoint on twelve positions, which would require $33>12$ positions.
+
+For $h=5$ there are eleven doubles and three triples, named by
+their degrees on the heavy rows. A light row can use only doubles
+since its meeting limit is ten. The fifty light incidences on these
+eleven columns cost at least $5\binom42+6\binom52=90$ pairs,
+exactly the budget for ten rows. Equality forces five doubles to carry four light rows each
+and six to carry five each. The heavy row of weight seven has eight meetings with
+its four heavy peers. It therefore uses six doubles and one triple.
+It meets the light rows at least $6\cdot4=24$ times, exceeding twenty.
+
+\subsection{The six heavy rows}
+All six now have weight six. There are six doubles and eight triples.
+Each heavy row has ten meetings with the others, so it uses two
+doubles and four triples. The doubles form a loopless 2-regular
+multigraph $D$ on vertices $0,\ldots,5$. The multiset $T$ of triples
+completes each pair of vertices to multiplicity two.
+
+\begin{lemma}\label{complement}
+For any three vertices $X$, write $e(X)$ for the number of internal
+edges of $D$ and $\mu(X)$ for the multiplicity in $T$. Then
+\[
+ \mu(X)+\mu(\overline X)=2-e(X).
+\]
+\end{lemma}
+\begin{proof}
+Both sides of the cut have degree sum six, so $e(X)=e(\overline X)$.
+The six internal pairs require twelve incidences, of which $D$
+supplies $2e(X)$. Each triple supplies one internal pair, plus two
+more if it lies on one side. Hence
+$12-2e(X)=8+2(\mu(X)+\mu(\overline X))$.
+\end{proof}
+
+Two triangles are impossible by Lemma~\ref{complement}. A component
+of order two is a parallel pair. The remaining cycle partitions are
+$6$, $4+2$ and $2+2+2$. Fix the following edge orders, with positions
+numbered from zero.
+\[
+\begin{array}{c|cccccc}
+ &0&1&2&3&4&5\\ \hline
+ A&01&05&12&23&34&45\\
+ B&01&03&12&23&45&45\\
+ C&01&01&23&23&45&45
+\end{array}
+\]
+
+\begin{lemma}\label{cores}
+Up to permutations of heavy rows and columns the six possibilities
+are given in Table~\ref{coretab}.
+\end{lemma}
+\begin{table}[ht]
+\centering
+\caption{Triple columns in vertex notation. The final column gives
+the images of $0,\ldots,5$ under a symmetry of $D$.}\label{coretab}
+\begin{tabular}{ccl}
+\toprule
+Type & Triple columns & Images\\ \midrule
+$A_1$ & \texttt{013 024 024 035 125 134 145 235} & \texttt{105432}\\
+$A_2$ & \texttt{013 024 025 034 124 135 145 235} & \texttt{054321}\\
+$B_1$ & \texttt{014 024 025 035 125 134 135 234} & \texttt{012354}\\
+$B_2$ & \texttt{014 025 025 034 124 135 135 234} & \texttt{012354}\\
+$C_1$ & \texttt{024 024 035 035 125 125 134 134} & \texttt{012354}\\
+$C_2$ & \texttt{024 025 034 035 124 125 134 135} & \texttt{012345}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{proof}
+Represent each complementary pair by its member containing 0.
+Keep the positive capacities $c_X=2-e(X)$, shown as superscripts.
+\[
+\begin{array}{c|l}
+ A&013^1,\ 014^1,\ 023^1,\ 024^2,\ 025^1,\ 034^1,\ 035^1\\
+ B&014^1,\ 015^1,\ 024^2,\ 025^2,\ 034^1,\ 035^1\\
+ C&024^2,\ 025^2,\ 034^2,\ 035^2
+\end{array}
+\]
+Choose $u_X$ copies of $X$ and $c_X-u_X$ of its complement.
+The multiplicity $m_{0i}$ of edge $0i$ gives
+\[
+ 0\le u_X\le c_X,\qquad \sum_X u_X=4,\qquad
+ \sum_{X\ni i}u_X=2-m_{0i}\quad(1\le i\le5).
+\]
+For reproducibility, start with the empty vector, append in order
+each integer from zero through the next capacity, and retain at
+the end precisely the vectors satisfying these six sums.
+The three products have $192,144,81$ vectors before filtering.
+The survivors, one digit per coordinate, are
+\[
+\begin{array}{c|l}
+ A&\texttt{0110110 0111001 1001110 1002001}\\
+ B&\texttt{011110 012001 100210 101101}\\
+ C&\texttt{0220 1111 2002}.
+\end{array}
+\]
+Each representative in Table~\ref{coretab} satisfies all fifteen
+pair equations by direct count. For each graph, the vectors obtained from the representatives
+and their displayed images form exactly the set of survivors above.
+The order of the vectors is immaterial. The image of $C_2$ is itself. Since each map
+preserves the edge multiset, all images satisfy the full system. The two representatives
+for each graph differ in whether a triple repeats.
+\end{proof}
+
+\subsection{Packing the nine light rows}
+For each core in Lemma~\ref{cores}, distinguish vertices (heavy
+rows) from edge positions (double columns). For instance, positions
+4 and 5 in $B$ represent two different copies of the same edge.
+The \emph{trace} of a light row is its set of double positions.
+If its size is $r$, the row has $2r+3(5-r)=15-r$ heavy meetings,
+at most twelve. Hence $3\le r\le5$. No two traces can contain the same
+three positions.
+
+For $r=3$ each heavy row must be met twice. Since the six edges
+together have degree two at each vertex, the two selected triples
+must have the same combined incidence vector as the three omitted
+edges. This necessary and sufficient test gives Table~\ref{traces}.
+In detail, for each of the $\binom63=20$ omitted sets, sum the
+three edge vectors and compare with the sums for the $\binom82=28$
+pairs of triple positions. Enter the complement of the omitted set
+if any match occurs. Equal column vectors retain distinct positions.
+
+\begin{table}[ht]
+\centering
+\caption{Size-three traces. Digits here denote positions in the
+edge list, not vertices.}\label{traces}
+\begin{tabular}{cl}
+\toprule
+Type & Possible traces\\ \midrule
+$A_1,B_2,C_1$ & none\\
+$A_2$ & \texttt{014 025 034 035 123 124 135 245}\\
+$B_1$ & $ijp$ with $0\le i<j\le3$ and $p\in\{4,5\}$\\
+$C_2$ & one position from each of $01,23,45$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{packing}
+At most eight light rows can accompany any of the six cores.
+\end{lemma}
+\begin{proof}
+If there is no size-three trace, each row uses at least four of
+the twenty three-subsets, so there are at most five rows.
+
+For $A_2$ every four-set contains a listed trace. Indeed, the
+complements of the listed traces cover the pairs $01,02,15,23,34,45$
+once each and all nine other pairs twice. Apply this to the pair
+outside the four-set. Assign each row one listed trace contained in
+its trace. A repeated assignment would give three common columns,
+so there are at most eight rows.
+
+For $r=4$ the two omitted edges must cover all vertices of the
+selected triple. At a vertex missed by both omitted edges the retained
+edges already use the full degree two.
+For $C_2$ this is impossible, as two edges cover at most two of the
+three vertex pairs and every triple meets all three. Every five-set
+contains a listed trace. Again eight assignments suffice.
+
+For $B_1$ the opposite pairs of edge positions on the cycle are
+$03$ and $12$. A size-four trace omits one cycle edge and one
+parallel edge, because its triple contains exactly one of vertices
+4 and 5 and two cycle vertices. It therefore contains an opposite
+pair and a parallel position. The same holds for any five-set.
+Assign these rows and the size-three traces containing opposite
+pairs to distinct members of
+$\{034,035,124,125\}$ contained in their traces.
+
+The remaining traces have an adjacent pair $ij$ and one parallel
+position. The degree test gives the following unique pairs of triple
+columns, written as vertex sets, for either choice of parallel position.
+\[
+\begin{array}{c|cccc}
+ij&01&02&13&23\\ \hline
+\text{columns}&(125,234)&(035,234)&(014,125)&(014,035)
+\end{array}
+\]
+For example, at $ij=01$ the omitted edges are $12,23,45$ in vertex
+notation. The triples must both contain 2 and avoid 0, and the only
+such triples in $B_1$ are $125$ and $234$.
+Rows with the same $ij$ would share both double positions and both
+triple columns, exceeding the limit of two. Thus the four adjacent pairs allow at most four
+more rows.
+\end{proof}
+Nine light rows are required. Lemma~\ref{packing} excludes weight 81,
+so the grid cut of weight 80 is optimal.
+
+\section{One more row than a biplane}\label{last}
+A biplane with block size $k$ has $v=1+\binom{k}{2}$ points and
+$v$ blocks. Each point occurs $k$ times, any two blocks meet twice
+and any two points occur together twice \cite{cameron}.
+We call a set meeting each block in at most two points an arc.
+Cameron \cite{cameron} minimizes the number of blocks subject also
+to covering every point pair at least twice. Here the number of
+rows is fixed and there is no pair-covering requirement. We maximize
+the total size. For the classical oval terminology see
+\cite{ovals,grid}. The argument below concerns the restriction
+that remains after one block is removed.
+
+\begin{lemma}\label{replace}
+Remove one block $S$ of a biplane with $k\ge5$.
+Any $(k-1)$-set meeting each remaining block at most twice lies in $S$.
+\end{lemma}
+\begin{proof}
+More generally let the set have size $r$ and meet $S$ in $x$ points.
+Write $t_i$ for its intersection sizes with the remaining blocks.
+Counting pairs and then points gives
+\[
+ 2\binom r2-\binom x2=\sum_i\binom{t_i}2
+ \le \frac12\sum_i t_i=\frac{kr-x}{2},
+ \qquad x(x-2)\ge r(2r-2-k).
+\]
+For $r=k-1$ the right side is $(k-1)(k-4)$.
+If $0\le x\le k-2$, the left side is at most $(k-2)(k-4)$,
+a contradiction.
+\end{proof}
+
+For comparison, Roman's bound \cite{roman} in this orientation gives
+\[
+ Z(m,N)\le \frac{m(m-1)}p+\frac{p+1}{2}N\qquad(p=1,2,\ldots).
+\]
+Indeed, sum $\binom d2\ge pd-\binom{p+1}2$ over columns.
+For $(m,N)=(v+1,v)$ let $f(p)$ denote the right side. Then
+\[
+ f(p+1)-f(p)=\frac{v}{2}\left(1-\frac{2(v+1)}{p(p+1)}\right).
+\]
+Since $k(k-1)<2(v+1)=k(k-1)+4<k(k+1)$ for $k\ge5$,
+the unique integer minimizer is $p=k$, with $f(k)=vk+k-1+2/k$.
+The next theorem saves one more unit after rounding and describes
+all cases of equality. It saves at least two units when $k\ge7$.
+
+\begin{theorem}\label{general}
+Let $k\ge5$ and $v=1+\binom{k}{2}$. Then
+\[
+ Z(v+1,v)\le vk+k-2.
+\]
+Equality holds precisely when a biplane of block size $k$ exists
+with an arc of size $k-2$. Every matrix attaining the bound consists
+of such a biplane and the incidence row of such an arc, up to row
+and column permutations. In particular $Z(v+1,v)\le vk+k-3$ for
+$k\ge7$.
+\end{theorem}
+\begin{proof}
+For $m=v$ or $v-1$ selected rows of weight $W$ in total, apply
+\eqref{budget} and $(d-k+1)(d-k)\ge0$ for integer $d$ to obtain
+\begin{equation}\label{bound}
+ m(m-1)\ \ge\ \sum_j\binom{d_j}{2}\
+ \ge\ (k-1)W-v\binom{k}{2}.
+\end{equation}
+Rearranging \eqref{bound} gives
+$W\le [m(m-1)+v(v-1)]/(k-1)$.
+The case $m=v$ is the classical square counting argument.
+In this case the numerator $m(m-1)+v(v-1)$ is $2v(v-1)$.
+For $m=v-1$ it is $2(v-1)^2$. Thus $W\le mk$ in either case.
+
+At equality every pair meets twice and all column degrees are
+$k-1$ or $k$. For $m=v$ they are all $k$, and each row of weight
+$b$ satisfies $(k-1)b=2(v-1)$, giving $b=k$.
+For $m=v-1$ exactly $k$ columns have degree $k-1$. A row of weight
+$b$ using $s$ of these short columns satisfies
+\[
+ (k-1)b-s=2(v-2)=k(k-1)-2.
+\]
+If $b<k$, then $(k-1)(k-b)=2-s\le2$, contrary to $k-1\ge4$. The total forces $b=k$ throughout,
+and $s=2$. Adjoining the short-column set as a row completes the
+square since each old row meets the new row twice and each short
+column gains one entry.
+
+In either square the incidence matrix $M$ satisfies
+$MM^{\mathsf T}=(k-2)I+2J$, where $J$ is the all-one matrix.
+It is invertible and commutes with $J$ by regularity.
+Conjugating by $M$ gives $M^{\mathsf T}M=(k-2)I+2J$.
+Thus the square is a biplane.
+
+Now order the $v+1$ rows by decreasing weight and suppose their
+total is at least $vk+k-2$. If the last weight is at most $k-2$,
+the first $v$ rows must attain $vk$ and the last weight must equal
+$k-2$. This gives the asserted structure.
+
+Otherwise both last weights are at least $k-1$. If the penultimate
+weight is at least $k$, each of the first $v$ rows weighs at least
+$k$. Together they attain $vk$ and the last
+row is an arc of size at least $k-1$. But an arc of positive size $r$
+satisfies $2\binom r2\le kr/2$ by counting pairs in all blocks, so
+$r\le 1+k/2<k-1$. The only remaining possibility is that both last
+weights are $k-1$. Then the first $v-1$ rows attain $(v-1)k$.
+By Lemma~\ref{replace} both last rows lie in the same completing
+block and meet in at least $k-2>2$ points. This is impossible.
+
+Conversely appending the incidence row of the stated arc attains
+the bound. The arc inequality requires $k-2\le1+k/2$, or $k\le6$.
+\end{proof}
+
+\subsection*{Two sharp instances}
+At $k=5$ the theorem recovers Kay's $Z(12,11)=58$ independently.
+Take the eleven translates of the Paley difference set of nonzero
+quadratic residues $D=\{1,3,4,5,9\}$ modulo 11.
+Each nonzero difference occurs twice among ordered pairs from $D$,
+as one checks by subtracting each of the five elements from the
+other four. Thus every pair of translates meets twice and each point
+pair lies in two translates. The two blocks containing both 0 and 1 (shifts 7 and 8) are
+$\{0,1,5,8,10\}$ and $\{0,1,2,6,9\}$. Hence $\{0,1,3\}$ is an arc.
+The resulting weight is $11\cdot5+3=58$.
+
+\begin{corollary}
+$Z(17,16)=100$. Every attaining matrix has sixteen rows of weight
+six and one of weight four.
+\end{corollary}
+\begin{proof}
+The permutation matrices give classical ovals of the grid
+biplane \cite[chapter summary]{grid}. Use $k=6$ and the full diagonal $\{0,5,10,15\}$ of the grid.
+A diagonal cell has no diagonal neighbour. Every other cell has
+exactly two. Appending this row gives $96+4=100$.
+Theorem~\ref{general} gives the upper bound and the row weights.
+\end{proof}
+This completes the proof of Theorem~\ref{main}. The distinction
+between final weights $(6,4)$ and $(5,5)$ is essential. Only the
+first pair occurs at the maximum. In the second case the two
+five-sets would share at least four points in the completing block.
+
+The restriction $k\ge5$ cannot be dropped. For $k=4$ the bound
+would be 30. On the seven points of the Fano plane take the
+complements of its seven lines as rows and append any one line.
+Two distinct lines have three points each and meet once, so their
+complements meet in $7-(3+3-1)=2$ points. The appended line
+meets its own complement in zero points and every other complement
+in two. Thus $Z(8,7)\ge 7\cdot4+3=31$.
+
+\section{Verification and scope}
+All constructions and finite tests are specified above. For an
+additional check we used Lean 4.36.0 \cite{lean} with its standard
+library. The accompanying source \cite{project},
+\texttt{Tables.lean}, uses kernel reduction
+(\texttt{decide +kernel}). In namespace \texttt{Rect623},
+\texttt{witness} checks the weight and all pair constraints for the
+fourteen displayed supports, with the leftmost column as the highest
+bit (columns \texttt{abcdefghijXYZ} correspond to bits 12 through 0).
+The check \texttt{small} verifies the bit width, the total and light-pair
+histograms and the deletion giving 64 ones. Clearing bit 6
+(column \(\mathtt g\)) leaves a zero column that can be removed,
+giving twelve columns. The reduced histogram counts only intersections
+of sizes zero through two. Its sum $\binom{13}{2}=78$ accounts for
+every row pair, certifying avoidance.
+
+The theorem \texttt{cuts} checks the grid cuts and deletion arithmetic.
+In the cyclic example, \texttt{cyclic} checks the multiplicities of
+point pairs and the arc condition. The difference argument in
+Section~\ref{last} establishes the intersections of the translates. The theorem \texttt{diagonal} checks the augmented grid directly.
+
+For order 15, \texttt{capacities} checks the bounded integer lists,
+using only sums through vertex 0 and the total. The check
+\texttt{orbits} verifies all pair equations for the representatives
+and the graph permutations. The checks \texttt{allImages} and
+\texttt{reverseImages} compare the image lists and survivors in
+both directions.
+The theorems \texttt{tracesA}, \texttt{tracesB} and \texttt{tracesC}
+check the degree test in Table~\ref{traces}, including the adjacent
+pairs for $B_1$. Each incidence vector is encoded as a sum of powers
+of four. At most three vectors are added on either side, so there is
+no carry. The theorem \texttt{coverA} checks all fifteen four-sets
+for $A_2$. With the standard library alone, run
+\texttt{lean +v4.36.0 Tables.lean} under Elan.
+The thirteen axiom reports list at most propositional extensionality.
+These are finite checks of the encodings. The reductions, packing
+argument, general theorem and use of Kay's table remain mathematical
+arguments in the text. No classification of all extremizers at
+orders 14 and 15 is claimed.
+
+\section*{Data availability}
+The manuscript, Lean source and axiom transcript are available locally for review.
+The GitHub address in the references is the intended public location.
+The Zenodo placeholder will be replaced after the first deposit
+when the author supplies the verified identifier.
+The numerical inputs from Kay are reproduced in the first section.
+
+\section*{AI use disclosure}
+OpenAI Codex (GPT-6) assisted with this work in December 2026.
+The first manuscript reviews were labelled ChatGPT, Claude, DeepSeek,
+Gemini, GLM, Grok, Meta, MiniMax, Mistral and Qwen. The second round comprised reviews labelled
+ChatGPT and Claude. Exact reviewer
+versions were not consistently available.
+
+\paragraph{Mathematical analysis.}
+OpenAI Codex assisted with the constructions and proofs. During
+verification it identified an omitted case in a preliminary argument
+at order 17. The last two row weights can be $(6,4)$, as the full
+diagonal demonstrates.
+
+\paragraph{Algorithm and code.}
+Codex used exploratory finite searches to find the order-14 supports
+and check the order-15 classification. It wrote the Lean checks.
+The results rest on the cited primary sources, the displayed
+constructions and proofs, not on conversational assertions.
+
+\paragraph{Manuscript.}
+Codex searched the literature, checked references, drafted and revised the \LaTeX{} source, checked review
+findings against the evidence and reran the Lean checks.
+Carlo Corti takes full scientific responsibility for the mathematical
+statements, algorithm, implementation, numerical results, validation boundaries
+and conclusions.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{oeis}
+N.~J.~A. Sloane, A006623, \emph{Zarankiewicz's problem},
+The On-Line Encyclopedia of Integer Sequences, revision 19.
+Definition in the comment by Sean A. Irvine, 18 May 2017.
+Consulted 16 December 2026.
+\url{https://oeis.org/history/view?seq=A006623&v=19}.
+
+\bibitem{guy}
+R.~K. Guy, \emph{A many-facetted problem of Zarankiewicz},
+in The Many Facets of Graph Theory, Lecture Notes in Mathematics
+\textbf{110}, Springer, 1969, 129--148.
+\url{https://doi.org/10.1007/BFb0060112}.
+
+\bibitem{kay}
+A. Kay, \emph{Efficient algorithms for the Zarankiewicz problem},
+Birmingham City University, 19 April 2016, Table A.2, p.~37.
+\url{https://andrewkay.name/maths/Efficient_algorithms_for_the_Zarankiewicz_problem.pdf#page=37}.
+
+\bibitem{square}
+C. Corti, \emph{Five Zarankiewicz thresholds from a single biplane},
+in A006613 Zarankiewicz thresholds and grid witnesses, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25227482}.
+
+\bibitem{rect}
+C. Corti, \emph{Six rectangular Zarankiewicz thresholds and a square of
+order 17}, in A006617 rectangular Zarankiewicz thresholds and witnesses,
+Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25283845}.
+
+\bibitem{grid}
+E.~F. Assmus, Jr. and J.~E. Novillo Sardi,
+\emph{Generalized Steiner systems of type $3$-$(v,\{4,6\},1)$},
+in Finite Geometries and Designs, London Mathematical Society Lecture
+Note Series \textbf{49}, Cambridge University Press, 1981, 16--21.
+\url{https://doi.org/10.1017/CBO9781107325579.003}.
+
+\bibitem{roman}
+S. Roman, \emph{A problem of Zarankiewicz},
+Journal of Combinatorial Theory, Series A \textbf{18} (1975), 187--198.
+\url{https://doi.org/10.1016/0097-3165(75)90007-2}.
+
+\bibitem{ovals}
+E.~F. Assmus, Jr. and J.~H. van Lint, \emph{Ovals in projective designs},
+Journal of Combinatorial Theory, Series A \textbf{27} (1979), 307--324.
+\url{https://doi.org/10.1016/0097-3165(79)90019-0}.
+
+\bibitem{cameron}
+P.~J. Cameron, \emph{An extremal problem related to biplanes},
+Australasian Journal of Combinatorics \textbf{20} (1999), 97--100.
+\url{https://ajc.maths.uq.edu.au/pdf/20/ajc-v20-p97.pdf}.
+
+\bibitem{lean}
+The Lean developers, \emph{The Lean Language Reference},
+Lean 4.36.0. \url{https://lean-lang.org/doc/reference/latest/releases/v4.36.0/}.
+
+\bibitem{project}
+C. Corti, \emph{Six Zarankiewicz thresholds for binary matrices with one fewer column than rows},
+GitHub repository and Zenodo archive, 2026.
+\url{https://github.com/carcorti/A006623},
+\url{https://doi.org/10.5281/zenodo.xxxxxxxx}.
+\end{thebibliography}
+\end{document}
+

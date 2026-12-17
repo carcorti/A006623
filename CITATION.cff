@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript. The DOI is a placeholder pending deposit."
+type: software
+title: "A006623 rectangular Zarankiewicz thresholds and biplane witnesses"
+authors:
+  - given-names: Carlo
+    family-names: Corti
+    email: carlo.corti@outlook.com
+abstract: "Six explicit avoiding matrices, a Python verifier and Lean checks supporting the extension of OEIS A006623 through index 17."
+repository-code: "https://github.com/carcorti/A006623"
+license: MIT
+version: "1.0"
+date-released: 2026-12-17
+doi: "10.5281/zenodo.xxxxxxxx"
+url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+keywords:
+  - Zarankiewicz problem
+  - OEIS A006623
+  - biplane
+  - Lean
+preferred-citation:
+  type: article
+  title: "Six Zarankiewicz thresholds for binary matrices with one fewer column than rows"
+  authors:
+    - given-names: Carlo
+      family-names: Corti
+  year: 2026
+  doi: "10.5281/zenodo.xxxxxxxx"
+  url: "https://doi.org/10.5281/zenodo.xxxxxxxx"

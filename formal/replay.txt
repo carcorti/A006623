@@ -1,0 +1,17 @@
+Command: lean +v4.36.0 Tables.lean
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+5f5807c336cfb7e604d920543a07a3096eaeaa469649add95d5b1edb6d8cf420  Tables.lean
+'Rect623.capacities' does not depend on any axioms
+'Rect623.orbits' depends on axioms: [propext]
+'Rect623.allImages' depends on axioms: [propext]
+'Rect623.tracesA' depends on axioms: [propext]
+'Rect623.tracesB' depends on axioms: [propext]
+'Rect623.tracesC' depends on axioms: [propext]
+'Rect623.coverA' does not depend on any axioms
+'Rect623.witness' depends on axioms: [propext]
+'Rect623.diagonal' depends on axioms: [propext]
+'Rect623.reverseImages' depends on axioms: [propext]
+'Rect623.small' depends on axioms: [propext]
+'Rect623.cuts' does not depend on any axioms
+'Rect623.cyclic' does not depend on any axioms
+Exit 0
